@@ -6,7 +6,6 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#a4132b">
 <title>Feliz Natal 2026</title>
-<meta name="claude:search" content="Christmas party guide for December 24 and 25, in English and Portuguese. Guests see the schedule, game rules, menu and a tree with everyone as an ornament, and can roll dice, make teams, time rounds and keep score. Looks like a knitted Christmas sweater. Also called a party itinerary or holiday app.">
 <meta name="description" content="Dec 24 and 25: the plan, the games, the menu.">
 <link rel="icon" href="https://breegal.github.io/natal/icon.png"><link rel="apple-touch-icon" href="https://breegal.github.io/natal/icon.png">
 <meta property="og:image" content="https://breegal.github.io/natal/og.png">
@@ -62,6 +61,16 @@ section>p{margin-top:8px}
 .btn.g{background:var(--pine)}.btn.y{background:var(--gold);color:var(--berry)}
 .btn.w{width:100%}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+.mine{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin:14px 0 18px;font-weight:600}
+.mine b{font:800 2.6rem/1 Grand;color:var(--red)}
+.mis{margin-top:26px}.mh{display:flex;justify-content:space-between;align-items:baseline}
+.mh h3{font-size:1.35rem}.mh b{font:800 1.35rem/1 Grand;color:var(--red)}
+.mis .mission{margin:8px 0 12px;min-height:126px;-webkit-touch-callout:none;touch-action:pan-y}
+.l1 .mission{border-image-source:repeating-linear-gradient(135deg,var(--pine) 0 11px,#fff 11px 22px)}
+.l2 .mission{border-image-source:repeating-linear-gradient(135deg,var(--gold) 0 11px,var(--red) 11px 22px)}
+.btn.w0,.btn.off{background:#fff;color:var(--berry);box-shadow:inset 0 0 0 3px var(--candy)}
+.pts{margin-top:24px;padding-top:4px;border-top:3px dotted var(--candy)}.pts h3{margin-top:14px}.tip{margin-top:12px;font-size:.93rem}
 
 /* plan */
 .days{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 26px}
@@ -134,10 +143,14 @@ dialog[open]{animation:up .25s ease-out}
 .teams{display:grid;gap:10px;margin-top:16px;text-align:left}
 .teams div{background:#fff;padding:12px 15px;border-radius:12px;border-left:8px solid var(--pine)}
 .teams div:nth-child(3n+2){border-color:var(--red)}.teams div:nth-child(3n){border-color:var(--gold)}
-.score{list-style:none!important;padding:0!important}
-.score li{display:grid;grid-template-columns:1fr 48px 44px 48px;align-items:center;padding:4px 0;margin:0;border-bottom:2px dotted var(--candy);font-weight:600}
-.score button{height:44px;border-radius:12px;background:var(--pink);font:800 1.4rem Grand}
-.score output{text-align:center;font:800 1.3rem Grand}
+.rank{list-style:none!important;padding:0!important;margin-top:16px!important;text-align:left}
+.rank li{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:10px 14px 10px 10px;margin:8px 0 0}
+.rank .n{font:800 1.4rem/1 Grand;text-align:center;color:var(--red)}
+.rank b{display:block;font:700 1.1rem/1.2 Grand}.rank small{font-size:.86rem}
+.rank i{display:block;height:7px;border-radius:4px;background:var(--pine);margin-top:4px;transition:width .4s}
+.rank output{font:800 1.6rem/1 Grand;font-variant-numeric:tabular-nums}
+.rank .first{background:var(--gold)}.rank .first .n{color:var(--berry)}
+.rank .me{outline:3px solid var(--red)}
 
 /* menu */
 .card{background:#fff;border:12px solid;border-image:repeating-linear-gradient(135deg,var(--red) 0 12px,#fff 12px 24px,var(--pine) 24px 36px,#fff 36px 48px) 12;padding:30px 18px 32px;text-align:center;margin-top:20px}
@@ -213,7 +226,7 @@ const PLAN = {
   {s:"2026-12-25T11:45-08:00",e:"2026-12-25T12:00-08:00",t:["Matching PJ photo","Foto de pijama combinando"],d:["Everyone in front of the tree before the frosting comes out.","Todo mundo na frente da árvore antes de abrir o glacê."]},
   {s:"2026-12-25T12:00-08:00",e:"2026-12-25T13:00-08:00",t:["Gingerbread houses","Casinhas de gingerbread"],d:["Build in teams, then everybody votes.","Construam em times e depois todo mundo vota."],g:["ginger"]},
   {s:"2026-12-25T13:00-08:00",e:"2026-12-25T14:30-08:00",t:["Game time, round two","Brincadeiras, parte dois"],d:["Five games made for pajamas, ending with the dice game.","Cinco brincadeiras perfeitas pra fazer de pijama, terminando com o jogo do dado."],g:["cotton","balloon","oreo","water","dice"]},
-  {s:"2026-12-25T14:30-08:00",e:"2026-12-25T15:30-08:00",t:["Late lunch","Almoço de Natal"],d:["One more round at the table together.","Mais uma rodada na mesa, todo mundo junto."],link:"menu"},
+  {s:"2026-12-25T14:30-08:00",e:"2026-12-25T15:30-08:00",t:["Late lunch and the champion's gift","Almoço e presente de quem ganhou"],d:["One more round at the table, then we check the scoreboard and the champion gets a gift.","Mais uma rodada na mesa. Depois a gente olha o placar e quem tiver mais pontos ganha um presente."],link:"menu"},
   {s:"2026-12-25T15:30-08:00",e:"2026-12-25T18:00-08:00",open:1,t:["Board games, naps and goodbyes","Jogos de tabuleiro, soneca e tchau"],d:["Stay as long as you like. Take leftovers home.","Fique o quanto quiser. Leve marmita pra casa."],g:["board"]}
  ]
 };
@@ -333,6 +346,48 @@ const MENU = [
 
 </script>
 <script>
+/* Each person: [simple, funny, unhinged], each [English, Português] */
+const MPTS=[5,10,25];
+const FUNNY=[
+ ["Talk in a movie-trailer voice for two full minutes.","Fale com voz de trailer de filme por dois minutos."],
+ ["Narrate someone walking to the food table like a wildlife documentary.","Narre alguém indo até a comida como se fosse documentário de bicho."],
+ ["Convince someone that a Christmas tradition you just invented is real.","Convença alguém de que uma tradição de Natal que você inventou é de verdade."],
+ ["Do a runway walk through the living room, with a pose at the end.","Desfile pela sala como numa passarela, com pose no final."],
+ ["End every sentence with “my little elf” for five minutes.","Termine toda frase com “meu duende” por cinco minutos."],
+ ["Give an emotional thank-you speech to a pão de queijo.","Faça um discurso emocionado agradecendo a um pão de queijo."],
+ ["Walk like a penguin every time you leave the room until someone asks why.","Ande igual pinguim toda vez que sair da sala até alguém perguntar por quê."],
+ ["Sing your answers to the next three questions people ask you.","Responda cantando às próximas três perguntas que te fizerem."],
+ ["Ask five people, very worried, if they've seen your reindeer.","Pergunte a cinco pessoas, com muita preocupação, se viram a sua rena."],
+ ["Freeze like a statue in the middle of a conversation until someone notices.","Congele igual estátua no meio de uma conversa até alguém perceber."],
+ ["Challenge someone to a staring contest and win.","Desafie alguém a ficar sem piscar e ganhe."],
+ ["Laugh like Santa at three things that aren't funny.","Ria igual ao Papai Noel de três coisas sem graça nenhuma."],
+ ["Give three people elf names and call them only that for an hour.","Dê nome de duende a três pessoas e só chame elas assim por uma hora."],
+ ["Sell someone a kitchen spoon like a TV infomercial. “But wait!”","Venda uma colher de cozinha pra alguém como na TV. “E não é só isso!”"],
+ ["Start a conga line with at least four people.","Puxe um trenzinho com pelo menos quatro pessoas."]
+];
+const WILD=[
+ ["Get down on one knee and propose to the Christmas tree. Speech included.","Ajoelhe e peça a árvore de Natal em casamento. Com discurso."],
+ ["Full soap opera scene: accuse someone of betraying you by eating your dessert.","Cena de novela: acuse alguém de te trair comendo a sua sobremesa."],
+ ["Put a bow on your head and insist you're a present for 15 minutes.","Coloque um laço na cabeça e insista que você é um presente por 15 minutos."],
+ ["Perform a whole chorus of a Christmas song with a spoon as your mic, eyes closed, full emotion.","Cante um refrão inteiro de Natal com uma colher de microfone, olhos fechados e muita emoção."],
+ ["Crawl across the living room like a cat, meow at someone, and never explain it.","Atravesse a sala engatinhando igual gato, mie pra alguém e nunca explique."],
+ ["When someone loses a game, fall to your knees and scream “NOOOO!” in slow motion.","Quando alguém perder um jogo, caia de joelhos e grite “NÃÃÃO!” em câmera lenta."],
+ ["Interview an empty chair as if a celebrity were sitting in it. One minute, with an audience.","Entreviste uma cadeira vazia como se tivesse um famoso nela. Um minuto, com plateia."],
+ ["Do an interpretive dance of the turkey's journey from the oven to the table.","Faça uma dança dramática contando a viagem do peru, do forno até a mesa."],
+ ["Wear socks on your hands for 20 minutes and refuse to explain.","Use meias nas mãos por 20 minutos e se recuse a explicar."],
+ ["Call someone who's in the same room and pretend to be Santa's customer service.","Ligue pra alguém que está na mesma sala fingindo ser do atendimento do Papai Noel."],
+ ["Interrupt everyone with a live, very dramatic weather report about the food.","Interrompa todo mundo com uma previsão do tempo dramática sobre a comida."],
+ ["Wrap yourself in a blanket and hatch like a butterfly in front of everyone.","Enrole-se num cobertor e saia do casulo igual borboleta na frente de todo mundo."],
+ ["Break up with an Oreo out loud. “It's not you.” Then eat it.","Termine o namoro com um Oreo em voz alta. “Não é você, sou eu.” Depois coma."],
+ ["Be someone's bodyguard for 10 minutes. Clear the way and talk into your sleeve.","Seja segurança de alguém por 10 minutos. Abra caminho e fale na manga da blusa."],
+ ["Give a tearful Oscar speech for something tiny, like finding a place to sit.","Faça um discurso de Oscar chorando por algo bobo, tipo achar um lugar pra sentar."]
+];
+/* points for winning; taking part is always worth 2. No entry = nobody "wins" it */
+const WIN={head:5,cups:5,cane:10,mitten:5,ginger:10,cotton:10,oreo:10,water:10,shake:15,waist:15,balloon:15};
+const PLAY=2;
+
+</script>
+<script>
 /* The sweater: every "pixel" is a knitted V stitch. Tap it to drop a snowflake. */
 const Knit = (() => {
   const C={r:"#a4132b",d:"#8a0e23",w:"#fff6f4",g:"#0f4a38",l:"#1f7a57",y:"#f5b82e",p:"#f6aebb",b:"#6b3a1e"};
@@ -423,14 +478,16 @@ const skew=qs.get("now")?new Date(qs.get("now"))-Date.now():0;
 const now=()=>Date.now()+skew;
 
 let L=mem.get("lang",(navigator.language||"en").toLowerCase().startsWith("pt")?1:0);
-let tab="home",me=mem.get("me",null),away=mem.get("away",[]),score=mem.get("score",{}),day=null,game=null;
+let tab="home",me=mem.get("me",null),away=mem.get("away",[]),day=null,game=null;
 const T=a=>a[L];
 const U={
  home:["Home","Início"],plan:["Plan","Programa"],games:["Games","Jogos"],menu:["Menu","Cardápio"],people:["People","Galera"],
  days:["days","dias"],hours:["hours","horas"],mins:["min","min"],secs:["sec","seg"],
  until:["Christmas starts in","O Natal começa em"],untilb:["The PJ party starts in","A festa do pijama começa em"],nowOn:["Happening now","Acontecendo agora"],nxt:["Next","A seguir"],
- over:["That's a wrap. Merry Christmas!","Acabou! Feliz Natal!"],who:["Who are you?","Quem é você?"],whop:["Pick your name to get a secret mission for the party.","Escolha seu nome e receba uma missão secreta."],
- hi:["Hi","Oi"],mis:["You have a secret mission. Don't let anyone see it.","Você tem uma missão secreta. Não deixe ninguém ver."],hold:["Press and hold to read it","Aperte e segure pra ler"],notme:["That's not me","Não sou eu"],
+ over:["That's a wrap. Merry Christmas!","Acabou! Feliz Natal!"],who:["Who are you?","Quem é você?"],whop:["Pick your name to get three secret missions and start earning points.","Escolha seu nome, receba três missões secretas e comece a ganhar pontos."],
+ hi:["Hi","Oi"],mis:["You have three secret missions. Do one, two or all three. The braver it is, the more points you get.","Você tem três missões secretas. Faça uma, duas ou as três. Quanto mais coragem, mais pontos."],hold:["Press and hold to read it","Aperte e segure pra ler"],did:["I did it","Eu fiz"],done:["Done! Tap to undo","Feita! Toque pra desfazer"],lv:[["Simple","Tranquila"],["Funny","Engraçada"],["Unhinged","Sem noção"]],mine:["Your points","Seus pontos"],board:["See the scoreboard","Ver o placar"],
+ pt:["Points for this game","Pontos desta brincadeira"],played:["I played","Eu joguei"],won:["I won","Eu ganhei"],pickme:["Pick your name to save points.","Escolha seu nome pra guardar os pontos."],as:["Saving points for","Guardando pontos de"],team:["Won as a team or pair? Everyone on it taps “I won”.","Ganharam em time ou dupla? Cada um toca em “Eu ganhei”."],
+ wait:["No internet right now. Points are saved on this phone and will be sent later.","Sem internet agora. Os pontos ficam neste celular e serão enviados depois."],missions:["missions","missões"],gamesn:["games","jogos"],mission1:["mission","missão"],game1:["game","jogo"],notme:["That's not me","Não sou eu"],
  pick:["Can't decide what to play?","Não sabem o que jogar?"],pickb:["Pick a game for us","Escolha um jogo pra gente"],
  planh:["Two days of Christmas","Dois dias de Natal"],eve:["Christmas Eve","Véspera"],xmas:["Matching PJs","Pijama combinando"],seeMenu:["See the menu","Ver o cardápio"],
  gh:["Open a present, find a game","Abra um presente, ache um jogo"],g24:["December 24","24 de dezembro"],g25:["December 25","25 de dezembro"],g0:["All day, both days","O dia todo, nos dois dias"],
@@ -442,7 +499,7 @@ const U={
  call:["Start the caller","Ligar a voz"],ready:["Ready?","Prontos?"],
  cupp:["Tap two cups to swap them, then check.","Toque em dois copos pra trocar e depois confira."],check:["Check","Conferir"],newo:["New secret order","Nova ordem secreta"],
  tp:["Tap a name to leave someone out of this round.","Toque num nome pra deixar alguém fora da rodada."],pairs:["Pairs","Duplas"],two:["2 teams","2 times"],three:["3 teams","3 times"],
- sp:["Scores are saved on this phone only, so choose one scorekeeper.","O placar fica só neste celular, então escolham uma pessoa pra anotar."],
+ sp:["Missions and games both count. Whoever is on top after the last game on the 25th gets a gift.","Missões e jogos valem pontos. Quem estiver em primeiro depois do último jogo do dia 25 ganha um presente."],
  mh:["What we're eating","O que vamos comer"],mn:["The menu may still change a little. Food allergy? Tell Brenda before the party.","O cardápio ainda pode mudar um pouco. Tem alergia? Avise a Brenda antes da festa."],
  ph:["Fifteen of us on one tree","Quinze de nós numa árvore só"],pp:["Tap your ornament to say it's you.","Toque no seu enfeite pra dizer que é você."],isme:["This is me","Sou eu"],points:["points","pontos"],
  musicOn:["Stop music","Parar música"],musicOff:["Play music","Tocar música"],arrow:["and","e"]
@@ -451,6 +508,32 @@ const u=k=>T(U[k]);
 const fmt=iso=>new Intl.DateTimeFormat(L?"pt-BR":"en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/Los_Angeles"}).format(new Date(iso));
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const here=()=>PEOPLE.filter(p=>!away.includes(p));
+
+/* ---------- shared points ---------- */
+const DB="https://rarrslqckgkkpcvkxapy.supabase.co/rest/v1/natal_points",HK={apikey:"sb_publishable_2DKQfwgzb1xt-hgk4GGCPA_urm1Bg0v","Content-Type":"application/json"};
+let log=new Set(mem.get("log",[])),queue=mem.get("queue",[]),online=true,busy=false;
+const k2=(p,i)=>p+"|"+i,has=(p,i)=>log.has(k2(p,i));
+const worth=i=>i[0]==="m"&&i.length===2?MPTS[i[1]-1]:i.endsWith(":w")?WIN[i.split(":")[0]]||0:PLAY;
+const items=p=>[...log].filter(x=>x.startsWith(p+"|")).map(x=>x.split("|")[1]);
+const total=p=>items(p).reduce((a,i)=>a+worth(i),0);
+const ranking=()=>PEOPLE.map(p=>({p,t:total(p)})).sort((a,b)=>b.t-a.t).map((r,i,l)=>({...r,n:l.findIndex(x=>x.t===r.t)+1}));
+function mark(p,i,on){on?log.add(k2(p,i)):log.delete(k2(p,i));queue=queue.filter(q=>!(q[0]===p&&q[1]===i));queue.push([p,i,on]);save();sync()}
+const save=()=>{mem.set("log",[...log]);mem.set("queue",queue)};
+async function sync(){
+  if(busy)return;busy=true;const before=[...log].sort().join()+online;
+  try{
+    while(queue.length){const q=queue[0],[p,i,on]=q;
+      const r=on?await fetch(DB,{method:"POST",headers:{...HK,Prefer:"return=minimal"},body:JSON.stringify({person:p,item:i})})
+        :await fetch(`${DB}?person=eq.${encodeURIComponent(p)}&item=eq.${encodeURIComponent(i)}`,{method:"DELETE",headers:HK});
+      if(!r.ok&&r.status!==409)throw 0;queue=queue.filter(x=>x!==q);save()}
+    const r=await fetch(DB+"?select=person,item",{headers:HK,cache:"no-store"});if(!r.ok)throw 0;
+    const rows=await r.json();if(!queue.length){log=new Set(rows.map(x=>k2(x.person,x.item)));save()}online=true;
+  }catch{online=false}
+  busy=false;if([...log].sort().join()+online!==before)refresh();if(online&&queue.length)sync()}
+function refresh(){if(tab==="home"&&!held)render();if(sheet.open&&onPoints)onPoints()}
+let onPoints=null,held=false;
+setInterval(()=>{if(!document.hidden)sync()},8000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)sync()});
 
 /* ---------- sound ---------- */
 let ac,musicT=null;
@@ -500,7 +583,8 @@ const V={
   else if(nx)top=`<h1>${u(nx===PLAN[24][0]?"until":nx===PLAN[25][0]?"untilb":"nxt")}</h1><div class="count" id="count">${["days","hours","mins","secs"].map(k=>`<div><span></span><small>${u(k)}</small></div>`).join("")}</div>`;
   else top=`<h1>${u("over")}</h1>`;
   if(nx)top+=`<button class="next" data-tab="plan">${u("nxt")}, ${fmt(nx.s)}<b>${T(nx.t)}</b></button>`;
-  const id=me?`<section><h2>${u("hi")}, ${me}</h2><p>${u("mis")}</p><button class="mission" id="mission">${u("hold")}</button><button class="link" id="notme">${u("notme")}</button></section>`
+  const pos=me&&ranking().find(r=>r.p===me);
+  const id=me?`<section><h2>${u("hi")}, ${me}</h2><div class="mine"><span>${u("mine")}</span><b>${pos.t}</b><button class="btn y" data-tool="score">${u("board")}</button></div><p>${u("mis")}</p>${[0,1,2].map(i=>{const d=has(me,"m"+(i+1));return`<div class="mis l${i}${d?" ok":""}"><div class="mh"><h3>${T(U.lv[i])}</h3><b>+${MPTS[i]}</b></div><button class="mission" data-m3="${i}">${u("hold")}</button><button class="btn ${d?"w0":"g"} w" data-did="${i}" aria-pressed="${d}">${d?u("done"):u("did")}</button></div>`}).join("")}<button class="link" id="notme">${u("notme")}</button></section>`
    :`<section><h2>${u("who")}</h2><p>${u("whop")}</p><div class="names">${PEOPLE.map(p=>`<button data-me="${p}">${p}</button>`).join("")}</div></section>`;
   return top+id+`<section><h2>${u("pick")}</h2><div class="row"><button class="btn w" id="random">${u("pickb")}</button></div></section>`;
  },
@@ -535,15 +619,22 @@ setInterval(()=>{if(key()!==lastKey&&(tab==="home"||tab==="plan"))render();else 
 /* ---------- sheet + tools ---------- */
 const sheet=$("#sheet"),body=$("#sheetBody");let stopTool=null,current=null;
 const halt=()=>{if(stopTool){stopTool();stopTool=null}};
-function open(html,cur){halt();current=cur;body.innerHTML=`<div class="stripe"></div><div class="pad">${html}</div>`;if(!sheet.open)sheet.showModal();sheet.scrollTop=0}
+function open(html,cur){halt();onPoints=null;current=cur;body.innerHTML=`<div class="stripe"></div><div class="pad">${html}</div>`;if(!sheet.open)sheet.showModal();sheet.scrollTop=0}
 const head=(t,s)=>`<div class="shead"><div><h2>${t}</h2>${s?`<p>${s}</p>`:""}</div><button class="close" data-close>${u("close")}</button></div>`;
 function openGame(id){
   const g=GAMES[id];
   open(head(T(g.n),T(g.sub))+`<p class="facts"><span>${T(g.who)}</span>${g.min?`<span>${g.min} ${u("minu")}</span>`:""}</p>
   <h3>${u("how")}</h3><ol>${g.how.map(x=>`<li>${T(x)}</li>`).join("")}</ol><p class="win">${T(g.win)}</p>
-  <div class="tool" id="tool" hidden></div><h3>${u("need")}</h3><ul>${g.need.map(x=>`<li>${T(x)}</li>`).join("")}</ul>`,()=>openGame(id));
+  <div class="tool" id="tool" hidden></div>${g.day?`<div class="pts" id="pts"></div>`:""}<h3>${u("need")}</h3><ul>${g.need.map(x=>`<li>${T(x)}</li>`).join("")}</ul>`,()=>openGame(id));
+  if(g.day){onPoints=()=>paintPts(id);onPoints()}
   if(g.timer)TOOL.timer(g.timer);else if(g.tool)TOOL[g.tool]();
 }
+function paintPts(id){const b=$("#pts",body);if(!b)return;
+  if(!me){b.innerHTML=`<h3>${u("pt")}</h3><p>${u("pickme")}</p><div class="names">${PEOPLE.map(p=>`<button data-pm="${p}">${p}</button>`).join("")}</div>`;
+    b.querySelectorAll("[data-pm]").forEach(x=>x.onclick=()=>{me=x.dataset.pm;mem.set("me",me);render();paintPts(id)});return}
+  const w=has(me,id+":w"),p=has(me,id+":p");
+  b.innerHTML=`<h3>${u("pt")}</h3><p>${u("as")} <b>${me}</b></p><div class="row"><button class="btn ${p?"g":"off"}" data-k="p" aria-pressed="${p}">${u("played")} +${PLAY}</button>${WIN[id]?`<button class="btn ${w?"g":"off"}" data-k="w" aria-pressed="${w}">${u("won")} +${WIN[id]}</button>`:""}</div>${WIN[id]?`<p class="tip">${u("team")}</p>`:""}`;
+  b.querySelectorAll("[data-k]").forEach(x=>x.onclick=()=>{const k=x.dataset.k,on=!has(me,id+":"+k),o=k==="p"?"w":"p";if(on){if(has(me,id+":"+o))mark(me,id+":"+o,false);ding()}mark(me,id+":"+k,on);paintPts(id);if(tab==="home")render()})}
 function openTool(k){open(head(u({teams:"teams",score:"score",dice2:"dice",timer:"timer"}[k]))+`<div class="tool" id="tool"></div>`,()=>openTool(k));TOOL[k](k==="timer"?60:k==="dice2"?1:undefined)}
 const box=h=>{const b=$("#tool",body);b.hidden=false;b.innerHTML=h;return b};
 const dieHTML=n=>`<div class="die">${Array.from({length:9},(_,i)=>`<i class="${({1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]})[n].includes(i)?"on":""}"></i>`).join("")}</div>`;
@@ -589,12 +680,11 @@ const TOOL={
    b.querySelectorAll("[data-a]").forEach(x=>x.onclick=()=>{const p=x.dataset.a;away=away.includes(p)?away.filter(q=>q!==p):[...away,p];mem.set("away",away);paint(res)});
    b.querySelectorAll("[data-n]").forEach(x=>x.onclick=()=>{const l=shuffle(here()),n=+x.dataset.n||Math.max(1,Math.floor(l.length/2)),r=Array.from({length:n},()=>[]);l.forEach((p,i)=>r[i%n].push(p));paint(r.filter(t=>t.length));$(".teams",b).scrollIntoView({block:"nearest"})})};paint()},
  score(){
-  const b=box("");const paint=()=>{b.innerHTML=`<p>${u("sp")}</p><ul class="score" style="text-align:left">${PEOPLE.map(p=>`<li><span>${p}</span><button data-m="${p}" aria-label="−1 ${p}">−</button><output>${score[p]||0}</output><button data-pl="${p}" aria-label="+1 ${p}">+</button></li>`).join("")}</ul><button class="link" id="sr">${u("reset")}</button>`;
-   const add=(p,d)=>{score[p]=Math.max(0,(score[p]||0)+d);mem.set("score",score);const i=PEOPLE.indexOf(p);b.querySelectorAll("output")[i].textContent=score[p]};
-   b.querySelectorAll("[data-m]").forEach(x=>x.onclick=()=>add(x.dataset.m,-1));b.querySelectorAll("[data-pl]").forEach(x=>x.onclick=()=>add(x.dataset.pl,1));
-   $("#sr",b).onclick=()=>{score={};mem.set("score",score);paint()}};paint()}
+  const b=box("");onPoints=()=>{const r=ranking(),top=r[0].t||1,pl=(n,a,c)=>`${n} ${u(n===1?a:c)}`;
+   b.innerHTML=`<p>${online?u("sp"):u("wait")}</p><ol class="rank">${r.map(x=>{const it=items(x.p),m=it.filter(i=>i.length===2).length;return`<li class="${x.t&&x.n===1?"first":""}${x.p===me?" me":""}"><span class="n">${x.t?x.n:"–"}</span><div><b>${x.p}</b><small>${pl(m,"mission1","missions")}, ${pl(it.length-m,"game1","gamesn")}</small><i style="width:${x.t/top*100}%"></i></div><output>${x.t}</output></li>`}).join("")}</ol>`};
+  onPoints();sync()}
 };
-sheet.addEventListener("close",()=>{halt();current=null;document.querySelectorAll(".gift.open").forEach(g=>g.classList.remove("open"))});
+sheet.addEventListener("close",()=>{halt();onPoints=null;current=null;document.querySelectorAll(".gift.open").forEach(g=>g.classList.remove("open"))});
 sheet.addEventListener("click",e=>{if(e.target===sheet||e.target.closest("[data-close]"))sheet.close()});
 
 /* ---------- events ---------- */
@@ -605,6 +695,7 @@ document.addEventListener("click",e=>{
   if(x=q("[data-tool]"))return openTool(x.dataset.tool);
   if(x=q("[data-day]")){day=+x.dataset.day;return render()}
   if(x=q("[data-me]")){me=x.dataset.me;mem.set("me",me);return render()}
+  if(x=q("[data-did]")){const i="m"+(+x.dataset.did+1),on=!has(me,i);mark(me,i,on);if(on)ding();return render()}
   if(q("#notme")){me=null;mem.set("me",null);return render()}
   if(q("#random")){const l=Object.keys(GAMES).filter(i=>GAMES[i].day&&!["elephant","ginger"].includes(i));return openGame(l[Math.random()*l.length|0])}
   if(q("#lang")){L=L?0:1;mem.set("lang",L);Knit.words(L?["FELIZ","NATAL"]:["MERRY","XMAS"]);return render()}
@@ -613,19 +704,22 @@ document.addEventListener("click",e=>{
   if(q("#isme")){me=q("#isme").dataset.p;mem.set("me",me);sheet.close();return go("home")}
 });
 function person(x){const p=x.dataset.p;x.classList.remove("swing");void x.getBoundingClientRect();x.classList.add("swing");
-  setTimeout(()=>open(head(p,`${score[p]||0} ${u("points")}`)+`<div class="row"><button class="btn w" id="isme" data-p="${p}">${u("isme")}</button></div>`),450)}
+  setTimeout(()=>open(head(p,`${total(p)} ${u("points")}`)+`<div class="row"><button class="btn w" id="isme" data-p="${p}">${u("isme")}</button></div>`),450)}
 document.addEventListener("keydown",e=>{const o=e.target.closest&&e.target.closest(".o");if(o&&(e.key==="Enter"||e.key===" ")){e.preventDefault();person(o)}
-  if(e.target.id==="mission"&&(e.key==="Enter"||e.key===" "))reveal(true)});
-document.addEventListener("keyup",()=>reveal(false));
-const reveal=on=>{const m=$("#mission");if(m)m.textContent=on?T(MISSIONS[PEOPLE.indexOf(me)]):u("hold")};
-document.addEventListener("pointerdown",e=>{if(e.target.id==="mission")reveal(true)});
-["pointerup","pointercancel"].forEach(n=>document.addEventListener(n,()=>reveal(false)));
-document.addEventListener("contextmenu",e=>{if(e.target.id==="mission")e.preventDefault()});
+  if(e.target.dataset&&e.target.dataset.m3&&(e.key==="Enter"||e.key===" "))reveal(e.target)});
+const secret=i=>T([MISSIONS,FUNNY,WILD][i][PEOPLE.indexOf(me)]);
+const reveal=el=>{held=true;el.textContent=secret(+el.dataset.m3)};
+const hide=()=>{if(!held)return;held=false;document.querySelectorAll("[data-m3]").forEach(m=>m.textContent=u("hold"))};
+document.addEventListener("keyup",hide);
+document.addEventListener("pointerdown",e=>{const m=e.target.closest("[data-m3]");if(m)reveal(m)});
+["pointerup","pointercancel"].forEach(n=>document.addEventListener(n,hide));
+document.addEventListener("contextmenu",e=>{if(e.target.closest("[data-m3]"))e.preventDefault()});
 addEventListener("popstate",()=>{if(sheet.open)sheet.close();const h=location.hash.slice(1);go(V[h]?h:"home",false)});
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&musicT)music(false)});
 
 Knit.words(L?["FELIZ","NATAL"]:["MERRY","XMAS"]);
 const h0=location.hash.slice(1);go(V[h0]?h0:"home",false);
+sync();
 
 </script>
 </body>
