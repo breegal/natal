@@ -158,6 +158,7 @@ dialog[open]{animation:up .25s ease-out}
 .card div+div{margin-top:34px}
 .card small{font-size:.93rem;font-weight:600;color:var(--pine)}
 .card ul{list-style:none;padding:0;margin:10px 0 0;font-size:1.08rem;line-height:1.75}
+.card li span{display:block;font-size:.92rem;font-weight:600;line-height:1.2;color:var(--pine);margin:-3px 0 9px}
 .note{margin-top:16px;font-weight:500}
 
 /* people */
@@ -213,10 +214,10 @@ const MISSIONS = [
 /* s/e = start/end, Pacific time. g = game ids */
 const PLAN = {
  24:[
-  {s:"2026-12-24T18:00-08:00",e:"2026-12-24T19:30-08:00",t:["Come in! Appetizers and catching up","Pode entrar! Petiscos e conversa"],d:["Drop your wrapped gift under the tree, grab a snack and find your ornament in this app. Board games and cards are already out.","Deixe seu presente embrulhado debaixo da árvore, pegue um petisco e ache seu enfeite aqui no app. Os jogos de tabuleiro e de cartas já estão na mesa."],g:["board"]},
+  {s:"2026-12-24T18:00-08:00",e:"2026-12-24T19:30-08:00",t:["Come in! Mesa de frios and catching up","Pode entrar! Mesa de frios e conversa"],d:["Bring what you want to drink. Drop your wrapped gift under the tree, grab something from the mesa de frios and find your ornament in this app. Board games and cards are already out.","Traga o que você vai beber. Deixe seu presente embrulhado debaixo da árvore, belisque a mesa de frios e ache seu enfeite aqui no app. Os jogos de tabuleiro e de cartas já estão na mesa."],g:["board"]},
   {s:"2026-12-24T19:30-08:00",e:"2026-12-24T20:30-08:00",t:["Christmas Eve dinner","Ceia de Natal"],d:["Everyone to the table. Phones down after you've checked the menu.","Todo mundo pra mesa. Celular guardado depois de olhar o cardápio."],link:"menu"},
   {s:"2026-12-24T20:30-08:00",e:"2026-12-24T21:30-08:00",t:["Rouba presente (white elephant)","Rouba presente"],d:["Draw your number, pick a gift or steal one. Three steals and it's locked.","Tire seu número, escolha um presente ou roube um. Três roubos e ele trava."],g:["elephant"]},
-  {s:"2026-12-24T21:30-08:00",e:"2026-12-24T23:00-08:00",t:["Game time","Brincadeiras"],d:["Six quick games, about 15 minutes each. Not playing this round? Cheer, or join the board game table.","Seis brincadeiras rápidas, uns 15 minutos cada. Não vai jogar agora? Torça ou vá pra mesa de jogos."],g:["head","cups","shake","waist","cane","mitten"]},
+  {s:"2026-12-24T21:30-08:00",e:"2026-12-24T23:00-08:00",t:["Game time","Brincadeiras"],d:["Seven quick games, 10 to 15 minutes each. Not playing this round? Cheer, or join the board game table.","Sete brincadeiras rápidas, de 10 a 15 minutos cada. Não vai jogar agora? Torça ou vá pra mesa de jogos."],g:["head","cups","shake","waist","cane","tower","mitten"]},
   {s:"2026-12-24T23:00-08:00",e:"2026-12-25T00:00-08:00",t:["Dessert and presents","Sobremesa e entrega dos presentes"],d:["Get something sweet, sit down, and we hand out presents one person at a time.","Pegue um doce, sente, e a gente entrega os presentes uma pessoa de cada vez."],link:"menu"},
   {s:"2026-12-25T00:00-08:00",e:"2026-12-25T00:30-08:00",t:["Midnight: Feliz Natal!","Meia-noite: Feliz Natal!"],d:["Toast, hugs, and off to bed. Tomorrow is matching pajamas.","Brinde, abraços e cama. Amanhã é dia de pijama combinando."]}
  ],
@@ -275,6 +276,14 @@ const GAMES = {
        ["Hips round: hang a cane from a string at your waist and fish them off the floor.","Rodada do quadril: pendure uma bengala num barbante na cintura e pesque do chão."],
        ["Use a fresh cane each. Nobody shares a mouth cane.","Cada um usa a sua. Ninguém divide a bengala da boca."]],
   win:["Most canes in 60 seconds, both rounds added together.","Mais bengalas em 60 segundos, somando as duas rodadas."]},
+ tower:{day:24,n:["Ornament tower","Torre do enfeite"],sub:["One stack, don't drop it","Uma pilha só, sem derrubar"],who:["3 at a time","3 por vez"],min:10,
+  need:[["10 plastic cups per player","10 copos de plástico por jogador"],["One round plastic ornament per player","Uma bolinha de Natal de plástico por jogador"],["A steady table","Uma mesa firme"]],
+  how:[["Turn the cups upside down and build a pyramid: 4, 3, 2, 1. Balance the ornament on the top cup.","Vire os copos de boca pra baixo e monte uma pirâmide: 4, 3, 2, 1. Equilibre a bolinha no copo de cima."],
+       ["On “go”, use one hand to lift the cup that holds the ornament and drop it over another cup.","No “já”, use uma mão só pra levantar o copo da bolinha e encaixe em cima de outro copo."],
+       ["Lift that stack and drop it over the next one. Any order you like, but one cup at a time.","Levante essa pilha e encaixe no próximo. Na ordem que quiser, mas copo por copo."],
+       ["If the ornament falls, build the pyramid again and start over.","Se a bolinha cair, monte a pirâmide de novo e recomece."],
+       ["Everyone watching is allowed to tease.","Quem está assistindo pode provocar à vontade."]],
+  win:["First to get all 10 cups in one stack with the ornament still on top. Heat winners meet in a final.","Quem juntar os 10 copos numa pilha só com a bolinha em cima. Quem ganhar cada rodada vai pra final."]},
  mitten:{day:24,n:["Mitten present","Presente com luva"],sub:["Unwrap it in oven mitts","Desembrulhe com luva de forno"],who:["Everyone, in a circle","Todo mundo, em roda"],min:15,tool:"dice2",
   need:[["A prize wrapped in many layers, with candy between them","Um prêmio com várias camadas de papel, com doces no meio"],["Oven mitts or thick gloves","Luvas de forno ou luvas grossas"],["Two dice, or this app","Dois dados, ou este app"]],
   how:[["The first player puts on the mitts and starts unwrapping.","O primeiro coloca as luvas e começa a desembrulhar."],
@@ -336,12 +345,15 @@ const DICE = [
  ["Unwrap the prize you're holding. It stays in the game.","Abra o prêmio que está na sua mão. Ele continua no jogo."]
 ];
 
+/* items: [English, Português, who brings it] */
+const ER=["Eliane & Ricardo","Eliane e Ricardo"],RF=["Renata's family","Família da Renata"],ZA=["Zan","Zan"],JU=["Juliana","Juliana"];
 const MENU = [
- {t:["Christmas Eve appetizers","Petiscos da véspera"],w:["Dec 24, before dinner","24 de dez, antes da ceia"],i:[["Pão de queijo","Pão de queijo"],["Mini coxinhas","Mini coxinhas"],["Cheese, salami and olives","Queijos, salame e azeitonas"],["Garlic bread bites","Pãezinhos de alho"]]},
- {t:["Christmas Eve dinner","Ceia de Natal"],w:["Dec 24, 7:30 PM","24 de dez, 19h30"],i:[["Roast turkey or chicken with herbs","Peru ou frango assado com ervas"],["Salpicão","Salpicão"],["White rice and farofa","Arroz branco e farofa"],["Baked gnocchi with mozzarella","Nhoque gratinado com mussarela"],["Green salad","Salada verde"]]},
- {t:["Dessert","Sobremesa"],w:["Dec 24, with the presents","24 de dez, junto com os presentes"],i:[["Rabanada","Rabanada"],["Brigadeiros","Brigadeiros"],["Chocolate pavê","Pavê de chocolate"]]},
+ {t:["Before dinner","Antes da ceia"],w:["Dec 24, when you arrive","24 de dez, na chegada"],i:[["Mesa de frios (cold cuts and cheese)","Mesa de frios"]]},
+ {t:["Christmas Eve dinner","Ceia de Natal"],w:["Dec 24, 7:30 PM","24 de dez, 19h30"],i:[["Roast maminha (beef tri-tip)","Maminha assada",ER],["Roast pork ribs","Costelinha assada",RF],["Roast chicken","Frango assado",RF],["Rice","Arroz",ER],["Arroz à grega (rice with vegetables)","Arroz à grega",RF],["Farofa","Farofa",RF]]},
+ {t:["Dessert","Sobremesa"],w:["Dec 24, with the presents","24 de dez, junto com os presentes"],i:[["Pudim","Pudim",ER],["Pavê","Pavê",RF],["Ice cream","Sorvete",JU],["A surprise dessert","Sobremesa surpresa",ZA]]},
+ {t:["Drinks","Bebidas"],w:["Everyone brings what they want to drink","Cada um traz o que vai beber"],i:[["Soda","Refrigerante",ZA],["Juice","Suco",JU]]},
  {t:["Pajama brunch","Brunch de pijama"],w:["Dec 25, 11:00 AM","25 de dez, 11h"],i:[["Scrambled eggs and bacon","Ovos mexidos e bacon"],["Pancakes with toppings","Panquecas com coberturas"],["Warm pão de queijo","Pão de queijo quentinho"],["Yogurt and granola","Iogurte com granola"],["Coffee and hot chocolate","Café e chocolate quente"]]},
- {t:["Late lunch","Almoço de Natal"],w:["Dec 25, 2:30 PM","25 de dez, 14h30"],i:[["The best of last night's leftovers","O melhor que sobrou da ceia"],["Burger sliders","Mini hambúrgueres"],["Rice and beans","Arroz e feijão"],["Whatever dessert survived","A sobremesa que sobreviveu"]]}
+ {t:["Christmas lunch","Almoço de Natal"],w:["Dec 25, 2:30 PM","25 de dez, 14h30"],i:[["The family's dishes, round two","Os pratos da família, segunda rodada"],["Whatever dessert survived","A sobremesa que sobreviveu"]]}
 ];
 
 </script>
@@ -383,7 +395,7 @@ const WILD=[
  ["Give a tearful Oscar speech for something tiny, like finding a place to sit.","Faça um discurso de Oscar chorando por algo bobo, tipo achar um lugar pra sentar."]
 ];
 /* points for winning; taking part is always worth 2. No entry = nobody "wins" it */
-const WIN={head:5,cups:5,cane:10,mitten:5,ginger:10,cotton:10,oreo:10,water:10,shake:15,waist:15,balloon:15};
+const WIN={head:5,cups:5,cane:10,tower:10,mitten:5,ginger:10,cotton:10,oreo:10,water:10,shake:15,waist:15,balloon:15};
 const PLAY=2;
 
 </script>
@@ -500,7 +512,7 @@ const U={
  cupp:["Tap two cups to swap them, then check.","Toque em dois copos pra trocar e depois confira."],check:["Check","Conferir"],newo:["New secret order","Nova ordem secreta"],
  tp:["Tap a name to leave someone out of this round.","Toque num nome pra deixar alguém fora da rodada."],pairs:["Pairs","Duplas"],two:["2 teams","2 times"],three:["3 teams","3 times"],
  sp:["Missions and games both count. Whoever is on top after the last game on the 25th gets a gift.","Missões e jogos valem pontos. Quem estiver em primeiro depois do último jogo do dia 25 ganha um presente."],
- mh:["What we're eating","O que vamos comer"],mn:["The menu may still change a little. Food allergy? Tell Brenda before the party.","O cardápio ainda pode mudar um pouco. Tem alergia? Avise a Brenda antes da festa."],
+ mh:["What we're eating","Comes e bebes"],mn:["The menu may still change a little. Food allergy? Tell Brenda before the party.","O cardápio ainda pode mudar um pouco. Tem alergia? Avise a Brenda antes da festa."],
  ph:["Fifteen of us on one tree","Quinze de nós numa árvore só"],pp:["Tap your ornament to say it's you.","Toque no seu enfeite pra dizer que é você."],isme:["This is me","Sou eu"],points:["points","pontos"],
  musicOn:["Stop music","Parar música"],musicOff:["Play music","Tocar música"],arrow:["and","e"]
 };
@@ -599,7 +611,7 @@ const V={
   const block=d=>`<section><h2>${u("g"+d)}</h2><div class="gifts">${ids.filter(i=>GAMES[i].day===d).map(i=>`<button class="gift" data-game="${i}">${giftSVG(ids.indexOf(i))}<b>${T(GAMES[i].n)}</b><span>${T(GAMES[i].sub)}</span></button>`).join("")}</div></section>`;
   return`<h1>${u("gh")}</h1><section style="margin-top:22px"><div class="tools" style="margin-top:0"><button class="btn g" data-tool="teams">${u("teams")}</button><button class="btn" data-tool="score">${u("score")}</button><button class="btn y" data-tool="dice2">${u("dice")}</button><button class="btn y" data-tool="timer">${u("timer")}</button></div></section>${block(24)}${block(25)}${block(0)}`;
  },
- menu(){return`<h1>${u("mh")}</h1><p class="note">${u("mn")}</p><div class="card">${MENU.map(m=>`<div><h2>${T(m.t)}</h2><small>${T(m.w)}</small><ul>${m.i.map(x=>`<li>${T(x)}</li>`).join("")}</ul></div>`).join("")}</div>`},
+ menu(){return`<h1>${u("mh")}</h1><p class="note">${u("mn")}</p><div class="card">${MENU.map(m=>`<div><h2>${T(m.t)}</h2><small>${T(m.w)}</small><ul>${m.i.map(x=>`<li>${T(x)}${x[2]?`<span>${T(x[2])}</span>`:""}</li>`).join("")}</ul></div>`).join("")}</div>`},
  people(){return`<h1>${u("ph")}</h1><p style="margin-top:8px">${u("pp")}</p>${treeSVG()}`}
 };
 function chrome(){
