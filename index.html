@@ -70,6 +70,8 @@ section>p{margin-top:8px}
 .l1 .mission{border-image-source:repeating-linear-gradient(135deg,var(--pine) 0 11px,#fff 11px 22px)}
 .l2 .mission{border-image-source:repeating-linear-gradient(135deg,var(--gold) 0 11px,var(--red) 11px 22px)}
 .btn.w0,.btn.off{background:#fff;color:var(--berry);box-shadow:inset 0 0 0 3px var(--candy)}
+.rule{margin-top:14px;padding:14px 16px;background:var(--gold);border-radius:4px 18px 18px 18px;font-weight:600}
+.btn.lock{background:#e6c3c9;color:var(--berry);box-shadow:none;cursor:not-allowed;transform:none}
 .pts{margin-top:24px;padding-top:4px;border-top:3px dotted var(--candy)}.pts h3{margin-top:14px}.tip{margin-top:12px;font-size:.93rem}
 
 /* plan */
@@ -500,6 +502,9 @@ const U={
  days:["days","dias"],hours:["hours","horas"],mins:["min","min"],secs:["sec","seg"],
  until:["Christmas starts in","O Natal começa em"],untilb:["The PJ party starts in","A festa do pijama começa em"],nowOn:["Happening now","Acontecendo agora"],nxt:["Next","A seguir"],
  over:["That's a wrap. Merry Christmas!","Acabou! Feliz Natal!"],who:["Who are you?","Quem é você?"],whop:["Pick your name to get three secret missions and start earning points.","Escolha seu nome, receba três missões secretas e comece a ganhar pontos."],
+ rule:["Missions only count while the family is together: on the 24th from 6:00 PM until the party ends, and on the 25th from 11:00 AM until the end of the day.","As missões só valem com a família reunida: dia 24, das 18h até o fim da festa, e dia 25, das 11h até o fim do dia."],
+ rule2:["Missions only count while the family is together: on the 24th during the party, and on the 25th from 11:00 AM until the end of the day.","As missões só valem com a família reunida: dia 24, durante a festa, e dia 25, das 11h até o fim do dia."],
+ lk24:["Locked until 6:00 PM on the 24th","Bloqueado até 18h do dia 24"],lk24b:["Locked until the party","Bloqueado até a festa"],lk25:["Locked until 11:00 AM on the 25th","Bloqueado até 11h do dia 25"],lkend:["Missions are over","As missões acabaram"],
  hi:["Hi","Oi"],mis:["You have three secret missions. Do one, two or all three. The braver it is, the more points you get.","Você tem três missões secretas. Faça uma, duas ou as três. Quanto mais coragem, mais pontos."],hold:["Press and hold to read it","Aperte e segure pra ler"],did:["I did it","Eu fiz"],done:["Done! Tap to undo","Feita! Toque pra desfazer"],lv:[["Simple","Tranquila"],["Funny","Engraçada"],["Unhinged","Sem noção"]],mine:["Your points","Seus pontos"],board:["See the scoreboard","Ver o placar"],
  pt:["Points for this game","Pontos desta brincadeira"],played:["I played","Eu joguei"],won:["I won","Eu ganhei"],pickme:["Pick your name to save points.","Escolha seu nome pra guardar os pontos."],as:["Saving points for","Guardando pontos de"],team:["Won as a team or pair? Everyone on it taps “I won”.","Ganharam em time ou dupla? Cada um toca em “Eu ganhei”."],
  wait:["No internet right now. Points are saved on this phone and will be sent later.","Sem internet agora. Os pontos ficam neste celular e serão enviados depois."],missions:["missions","missões"],gamesn:["games","jogos"],mission1:["mission","missão"],game1:["game","jogo"],notme:["That's not me","Não sou eu"],
@@ -527,6 +532,10 @@ const here=()=>PEOPLE.filter(p=>!away.includes(p));
 /* ---------- shared points ---------- */
 const DB="https://rarrslqckgkkpcvkxapy.supabase.co/rest/v1/natal_points",HK={apikey:"sb_publishable_2DKQfwgzb1xt-hgk4GGCPA_urm1Bg0v","Content-Type":"application/json"};
 let log=new Set(mem.get("log",[])),queue=mem.get("queue",[]),online=true,busy=false;
+// missions can only be marked done during the party (the database enforces the same times)
+const MOPEN=[["2026-12-24T18:00-08:00","2026-12-25T02:00-08:00"],["2026-12-25T11:00-08:00","2026-12-26T00:00-08:00"]].map(w=>w.map(x=>+new Date(x)));
+const missionsOpen=()=>MOPEN.some(([a,b])=>now()>=a&&now()<b),EARLY=PLAN[24][0].s.includes("T17");
+const lockText=()=>u(now()<MOPEN[0][0]?(EARLY?"lk24b":"lk24"):now()<MOPEN[1][0]?"lk25":"lkend");
 const k2=(p,i)=>p+"|"+i,has=(p,i)=>log.has(k2(p,i));
 const worth=i=>i[0]==="m"&&i.length===2?MPTS[i[1]-1]:i.endsWith(":w")?WIN[i.split(":")[0]]||0:PLAY;
 const items=p=>[...log].filter(x=>x.startsWith(p+"|")).map(x=>x.split("|")[1]);
@@ -540,7 +549,7 @@ async function sync(){
     while(queue.length){const q=queue[0],[p,i,on]=q;
       const r=on?await fetch(DB,{method:"POST",headers:{...HK,Prefer:"return=minimal"},body:JSON.stringify({person:p,item:i})})
         :await fetch(`${DB}?person=eq.${encodeURIComponent(p)}&item=eq.${encodeURIComponent(i)}`,{method:"DELETE",headers:HK});
-      if(!r.ok&&r.status!==409)throw 0;queue=queue.filter(x=>x!==q);save()}
+      if(on&&(r.status===401||r.status===403))log.delete(k2(p,i));else if(!r.ok&&r.status!==409)throw 0;queue=queue.filter(x=>x!==q);save()}
     const r=await fetch(DB+"?select=person,item",{headers:HK,cache:"no-store"});if(!r.ok)throw 0;
     const rows=await r.json();if(!queue.length){log=new Set(rows.map(x=>k2(x.person,x.item)));save()}online=true;
   }catch{online=false}
@@ -599,7 +608,7 @@ const V={
   else top=`<h1>${u("over")}</h1>`;
   if(nx)top+=`<button class="next" data-tab="plan">${u("nxt")}, ${fmt(nx.s)}<b>${T(nx.t)}</b></button>`;
   const pos=me&&ranking().find(r=>r.p===me);
-  const id=me?`<section><h2>${u("hi")}, ${me}</h2><div class="mine"><span>${u("mine")}</span><b>${pos.t}</b><button class="btn y" data-tool="score">${u("board")}</button></div><p>${u("mis")}</p>${[0,1,2].map(i=>{const d=has(me,"m"+(i+1));return`<div class="mis l${i}${d?" ok":""}"><div class="mh"><h3>${T(U.lv[i])}</h3><b>+${MPTS[i]}</b></div><button class="mission" data-m3="${i}">${u("hold")}</button><button class="btn ${d?"w0":"g"} w" data-did="${i}" aria-pressed="${d}">${d?u("done"):u("did")}</button></div>`}).join("")}<button class="link" id="notme">${u("notme")}</button></section>`
+  const id=me?`<section><h2>${u("hi")}, ${me}</h2><div class="mine"><span>${u("mine")}</span><b>${pos.t}</b><button class="btn y" data-tool="score">${u("board")}</button></div><p>${u("mis")}</p><p class="rule">${u(EARLY?"rule2":"rule")}</p>${[0,1,2].map(i=>{const d=has(me,"m"+(i+1));return`<div class="mis l${i}${d?" ok":""}"><div class="mh"><h3>${T(U.lv[i])}</h3><b>+${MPTS[i]}</b></div><button class="mission" data-m3="${i}">${u("hold")}</button>${d||missionsOpen()?`<button class="btn ${d?"w0":"g"} w" data-did="${i}" aria-pressed="${d}">${d?u("done"):u("did")}</button>`:`<button class="btn lock w" disabled>${lockText()}</button>`}</div>`}).join("")}<button class="link" id="notme">${u("notme")}</button></section>`
    :`<section><h2>${u("who")}</h2><p>${u("whop")}</p><div class="names">${PEOPLE.map(p=>`<button data-me="${p}">${p}</button>`).join("")}</div></section>`;
   return top+id+`<section><h2>${u("pick")}</h2><div class="row"><button class="btn w" id="random">${u("pickb")}</button></div></section>`;
  },
@@ -625,7 +634,7 @@ function chrome(){
 }
 let lastKey="";
 function render(){chrome();$("#view").innerHTML=V[tab]();lastKey=key();tickCount()}
-const key=()=>{const s=status();return(s.cur?s.cur.s:"")+(s.nx?s.nx.s:"")};
+const key=()=>{const s=status();return(s.cur?s.cur.s:"")+(s.nx?s.nx.s:"")+missionsOpen()};
 function go(t,push=true){tab=t;render();if(push)try{history.pushState(null,"","#"+t)}catch{}scrollTo(0,0);if(push)$("#view").focus({preventScroll:true})}
 function tickCount(){const c=$("#count");if(!c)return;const nx=status().nx;if(!nx)return;let s=Math.max(0,Math.floor((new Date(nx.s)-now())/1000));
   [s/86400,s/3600%24,s/60%60,s%60].forEach((v,i)=>c.children[i].firstChild.textContent=Math.floor(v))}
@@ -710,7 +719,7 @@ document.addEventListener("click",e=>{
   if(x=q("[data-tool]"))return openTool(x.dataset.tool);
   if(x=q("[data-day]")){day=+x.dataset.day;return render()}
   if(x=q("[data-me]")){me=x.dataset.me;mem.set("me",me);return render()}
-  if(x=q("[data-did]")){const i="m"+(+x.dataset.did+1),on=!has(me,i);mark(me,i,on);if(on)ding();return render()}
+  if(x=q("[data-did]")){const i="m"+(+x.dataset.did+1),on=!has(me,i);if(on&&!missionsOpen())return render();mark(me,i,on);if(on)ding();return render()}
   if(q("#notme")){me=null;mem.set("me",null);return render()}
   if(q("#random")){const l=Object.keys(GAMES).filter(i=>GAMES[i].day&&!["elephant","ginger"].includes(i));return openGame(l[Math.random()*l.length|0])}
   if(q("#lang")){L=L?0:1;mem.set("lang",L);Knit.words(L?["FELIZ","NATAL"]:["MERRY","XMAS"]);return render()}
