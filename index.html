@@ -191,7 +191,7 @@ nav [aria-current=page]{background:var(--gold);color:var(--berry)}
 <div id="live" class="sr" aria-live="polite"></div>
 <script>
 /* Every text is [English, Português] */
-const PEOPLE = ["Juliana","Brenda","Eliane","Ricardo","Zan","Sarah","Sophie","Simone","Rock","Renata","Luis","Igor","Isabella","Daniel","Ana Clara"];
+const PEOPLE = ["Juliana","Brenda","Eliane","Ricardo","Zan","Sarah","Sophie","Simone","Rock","Renata","Luis","Igor","Isabella","Daniel","Ana Clara","Celeste"];
 
 const MISSIONS = [
  ["Get three people humming the same carol.","Faça três pessoas cantarolarem a mesma música de Natal."],
@@ -208,7 +208,8 @@ const MISSIONS = [
  ["Ask someone for their funniest Christmas story.","Peça a alguém a história de Natal mais engraçada que já viveu."],
  ["Teach someone a word in another language.","Ensine a alguém uma palavra em outra língua."],
  ["Talk someone into trading a prize with you.","Convença alguém a trocar um prêmio com você."],
- ["Be the loudest cheerleader for one whole game.","Seja a torcida mais barulhenta de uma brincadeira inteira."]
+ ["Be the loudest cheerleader for one whole game.","Seja a torcida mais barulhenta de uma brincadeira inteira."],
+ ["Find out the best Christmas gift someone ever got.","Descubra qual foi o melhor presente de Natal que alguém já ganhou."]
 ];
 
 /* s/e = start/end, Pacific time. g = game ids */
@@ -375,7 +376,8 @@ const FUNNY=[
  ["Laugh like Santa at three things that aren't funny.","Ria igual ao Papai Noel de três coisas sem graça nenhuma."],
  ["Give three people elf names and call them only that for an hour.","Dê nome de duende a três pessoas e só chame elas assim por uma hora."],
  ["Sell someone a kitchen spoon like a TV infomercial. “But wait!”","Venda uma colher de cozinha pra alguém como na TV. “E não é só isso!”"],
- ["Start a conga line with at least four people.","Puxe um trenzinho com pelo menos quatro pessoas."]
+ ["Start a conga line with at least four people.","Puxe um trenzinho com pelo menos quatro pessoas."],
+ ["Whisper everything you say for five minutes, like it's top secret.","Fale tudo sussurrando por cinco minutos, como se fosse segredo de estado."]
 ];
 const WILD=[
  ["Get down on one knee and propose to the Christmas tree. Speech included.","Ajoelhe e peça a árvore de Natal em casamento. Com discurso."],
@@ -392,7 +394,8 @@ const WILD=[
  ["Wrap yourself in a blanket and hatch like a butterfly in front of everyone.","Enrole-se num cobertor e saia do casulo igual borboleta na frente de todo mundo."],
  ["Break up with an Oreo out loud. “It's not you.” Then eat it.","Termine o namoro com um Oreo em voz alta. “Não é você, sou eu.” Depois coma."],
  ["Be someone's bodyguard for 10 minutes. Clear the way and talk into your sleeve.","Seja segurança de alguém por 10 minutos. Abra caminho e fale na manga da blusa."],
- ["Give a tearful Oscar speech for something tiny, like finding a place to sit.","Faça um discurso de Oscar chorando por algo bobo, tipo achar um lugar pra sentar."]
+ ["Give a tearful Oscar speech for something tiny, like finding a place to sit.","Faça um discurso de Oscar chorando por algo bobo, tipo achar um lugar pra sentar."],
+ ["Commentate one whole game like a World Cup final, with a giant “GOOOAL!” at the end.","Narre uma brincadeira inteira como final de Copa, com um “GOOOL!” gigante no final."]
 ];
 /* points for winning; taking part is always worth 2. No entry = nobody "wins" it */
 const WIN={head:5,cups:5,cane:10,tower:10,mitten:5,ginger:10,cotton:10,oreo:10,water:10,shake:15,waist:15,balloon:15};
@@ -513,7 +516,7 @@ const U={
  tp:["Tap a name to leave someone out of this round.","Toque num nome pra deixar alguém fora da rodada."],pairs:["Pairs","Duplas"],two:["2 teams","2 times"],three:["3 teams","3 times"],
  sp:["Missions and games both count. Whoever is on top after the last game on the 25th gets a gift.","Missões e jogos valem pontos. Quem estiver em primeiro depois do último jogo do dia 25 ganha um presente."],
  mh:["What we're eating","Comes e bebes"],mn:["The menu may still change a little. Food allergy? Tell Brenda before the party.","O cardápio ainda pode mudar um pouco. Tem alergia? Avise a Brenda antes da festa."],
- ph:["Fifteen of us on one tree","Quinze de nós numa árvore só"],pp:["Tap your ornament to say it's you.","Toque no seu enfeite pra dizer que é você."],isme:["This is me","Sou eu"],points:["points","pontos"],
+ ph:["Sixteen of us on one tree","Dezesseis de nós numa árvore só"],pp:["Tap your ornament to say it's you.","Toque no seu enfeite pra dizer que é você."],isme:["This is me","Sou eu"],points:["points","pontos"],
  musicOn:["Stop music","Parar música"],musicOff:["Play music","Tocar música"],arrow:["and","e"]
 };
 const u=k=>T(U[k]);
@@ -577,7 +580,7 @@ function treeSVG(){
   let o="",k=0;
   const tier=(y,h,w,c)=>{const n=Math.round(w/26),s=w*2/n;let d=`M200 ${y}L${200+w} ${y+h}`;for(let i=0;i<n;i++)d+=`q${-s/2} 22 ${-s} 0`;return`<path d="${d}Z" fill="${c}"/>`};
   const tiers=tier(330,160,196,"#0f4a38")+tier(235,150,166,"#17614a")+tier(150,135,130,"#0f4a38")+tier(62,140,94,"#17614a");
-  [[1,126],[2,196],[3,268],[4,344],[5,424]].forEach(([n,y])=>{for(let i=0;i<n;i++){const x=200+(i-(n-1)/2)*73,p=PEOPLE[k],c=["#a4132b","#f5b82e","#f6aebb","#fff","#d63a52"][(k*2+n)%5],dark=c==="#a4132b"||c==="#d63a52";
+  [[1,126],[2,196],[3,268],[4,344],[6,424]].forEach(([n,y])=>{for(let i=0;i<n;i++){const x=200+(i-(n-1)/2)*(n===6?65:73),p=PEOPLE[k],c=["#a4132b","#f5b82e","#f6aebb","#fff","#d63a52"][(k*2+n)%5],dark=c==="#a4132b"||c==="#d63a52";
     const two=p.includes(" ")?p.split(" "):[p];
     o+=`<g class="o" role="button" tabindex="0" aria-label="${p}" data-p="${p}" style="transform-origin:${x}px ${y-38}px"><path d="M${x} ${y-40}V${y-28}" stroke="#f5b82e" stroke-width="2"/><rect x="${x-7}" y="${y-36}" width="14" height="9" rx="2" fill="#f5b82e"/><circle cx="${x}" cy="${y}" r="30" fill="${c}"${p===me?' stroke="#f5b82e" stroke-width="5"':""}/><path d="M${x-20} ${y-8}A22 22 0 0 1 ${x-6} ${y-21}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3.5" stroke-linecap="round"/>${two.map((w,j)=>`<text x="${x}" y="${y+5+(two.length>1?j*14-7:0)}" fill="${dark?"#fff":"#4a0a1c"}">${w}</text>`).join("")}</g>`;k++}});
   return`<svg class="tree" viewBox="0 0 400 560" role="group"><rect x="178" y="480" width="44" height="62" fill="#6b3a1e"/><path d="M130 532H270L260 560H140Z" fill="#a4132b"/>${tiers}<path d="M200 22l10 24 26 2-20 17 6 26-22-14-22 14 6-26-20-17 26-2Z" fill="#f5b82e"/>${o}</svg>`;
