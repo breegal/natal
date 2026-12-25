@@ -72,6 +72,7 @@ section>p{margin-top:8px}
 .btn.w0,.btn.off{background:#fff;color:var(--berry);box-shadow:inset 0 0 0 3px var(--candy)}
 .rule{margin-top:14px;padding:14px 16px;background:var(--gold);border-radius:4px 18px 18px 18px;font-weight:600}
 .btn.lock{background:#e6c3c9;color:var(--berry);box-shadow:none;cursor:not-allowed;transform:none}
+.pbtn{display:grid;gap:12px;margin-top:14px}.pbtn [data-k=w]{min-height:62px;font-size:1.25rem}
 .pts{margin-top:24px;padding-top:4px;border-top:3px dotted var(--candy)}.pts h3{margin-top:14px}.tip{margin-top:12px;font-size:.93rem}
 
 /* plan */
@@ -244,7 +245,7 @@ const GAMES = {
        ["On your turn, open a new gift or steal an open one.","Na sua vez, abra um presente novo ou roube um já aberto."],
        ["If you get robbed, open a new gift or steal a different one. You can't take the same gift straight back.","Se te roubarem, abra um novo ou roube outro. Não vale pegar o mesmo de volta na hora."],
        ["A gift stolen three times is locked with its third thief.","Presente roubado três vezes trava com o terceiro ladrão."]],
-  win:["After the last number, player 1 gets one final chance to swap.","Depois do último número, o jogador 1 tem uma última chance de trocar."]},
+  win:["After the last number, player 1 gets one final chance to swap. Then everyone votes: whoever got the best gift wins.","Depois do último número, o jogador 1 tem uma última chance de trocar. Aí todo mundo vota: quem ficou com o melhor presente ganha."]},
  head:{day:24,n:["Cabeça, ombro… copo!","Cabeça, ombro… copo!"],sub:["Head, shoulders, cup","Reflexo rápido"],who:["Pairs, knockout","Duplas, mata-mata"],min:10,tool:"caller",
   need:[["One plastic cup per pair","Um copo de plástico por dupla"],["A table, or the floor","Uma mesa, ou o chão"]],
   how:[["Stand face to face with one cup between you.","Fiquem frente a frente com um copo no meio."],
@@ -332,7 +333,7 @@ const GAMES = {
   how:[["Everyone starts with one wrapped prize in their lap.","Todo mundo começa com um prêmio embrulhado no colo."],
        ["Take turns rolling and do what the number says.","Cada um joga na sua vez e faz o que o número mandar."],
        ["Go around three times. Nobody opens anything until the end, unless they roll a 6.","Deem três voltas. Ninguém abre nada antes do fim, só quem tirar 6."]],
-  win:["After three laps, keep what you're holding and open it together.","Depois de três voltas, fique com o que estiver na mão e abram juntos."]},
+  win:["After three laps, keep what you're holding and open it together. Everyone votes: whoever got the best prize wins.","Depois de três voltas, fique com o que estiver na mão e abram juntos. Todo mundo vota: quem ficou com o melhor prêmio ganha."]},
  board:{day:0,n:["Board games and cards","Jogos de tabuleiro e cartas"],sub:["Always open","Sempre abertos"],who:["Anyone not playing","Quem não estiver jogando"],min:0,
   need:[["The game table","A mesa de jogos"]],
   how:[["Sit down whenever you like, on both days.","Sente quando quiser, nos dois dias."],["Pick something you can pause, so you can jump into the next big game.","Escolha algo que dê pra pausar, pra entrar na próxima brincadeira."],["Leave the table ready for the next group.","Deixe a mesa pronta pro próximo grupo."]],
@@ -400,7 +401,7 @@ const WILD=[
  ["Commentate one whole game like a World Cup final, with a giant “GOOOAL!” at the end.","Narre uma brincadeira inteira como final de Copa, com um “GOOOL!” gigante no final."]
 ];
 /* points for winning; taking part is always worth 2. No entry = nobody "wins" it */
-const WIN={head:5,cups:5,cane:10,tower:10,mitten:5,ginger:10,cotton:10,oreo:10,water:10,shake:15,waist:15,balloon:15};
+const WIN={elephant:5,dice:5,head:5,cups:5,cane:10,tower:10,mitten:5,ginger:10,cotton:10,oreo:10,water:10,shake:15,waist:15,balloon:15};
 const PLAY=2;
 
 </script>
@@ -506,7 +507,7 @@ const U={
  rule2:["Missions only count while the family is together: on the 24th during the party, and on the 25th from 11:00 AM until the end of the day.","As missões só valem com a família reunida: dia 24, durante a festa, e dia 25, das 11h até o fim do dia."],
  lk24:["Locked until 6:00 PM on the 24th","Bloqueado até 18h do dia 24"],lk24b:["Locked until the party","Bloqueado até a festa"],lk25:["Locked until 11:00 AM on the 25th","Bloqueado até 11h do dia 25"],lkend:["Missions are over","As missões acabaram"],
  hi:["Hi","Oi"],mis:["You have three secret missions. Do one, two or all three. The braver it is, the more points you get.","Você tem três missões secretas. Faça uma, duas ou as três. Quanto mais coragem, mais pontos."],hold:["Press and hold to read it","Aperte e segure pra ler"],did:["I did it","Eu fiz"],done:["Done! Tap to undo","Feita! Toque pra desfazer"],lv:[["Simple","Tranquila"],["Funny","Engraçada"],["Unhinged","Sem noção"]],mine:["Your points","Seus pontos"],board:["See the scoreboard","Ver o placar"],
- pt:["Points for this game","Pontos desta brincadeira"],played:["I played","Eu joguei"],won:["I won","Eu ganhei"],pickme:["Pick your name to save points.","Escolha seu nome pra guardar os pontos."],as:["Saving points for","Guardando pontos de"],team:["Won as a team or pair? Everyone on it taps “I won”.","Ganharam em time ou dupla? Cada um toca em “Eu ganhei”."],
+ pt:["Points for this game","Pontos desta brincadeira"],played:["I played","Eu joguei"],won:["I won","Eu ganhei"],pickme:["Pick your name to save points.","Escolha seu nome pra guardar os pontos."],as:["Saving points for","Guardando pontos de"],extra:["Winners get the extra points on top of the points for playing.","Quem ganha leva os pontos extras além dos pontos de jogar."],team:["Won as a team or pair? Everyone on it taps “I won”.","Ganharam em time ou dupla? Cada um toca em “Eu ganhei”."],
  wait:["No internet right now. Points are saved on this phone and will be sent later.","Sem internet agora. Os pontos ficam neste celular e serão enviados depois."],missions:["missions","missões"],gamesn:["games","jogos"],mission1:["mission","missão"],game1:["game","jogo"],notme:["That's not me","Não sou eu"],
  pick:["Can't decide what to play?","Não sabem o que jogar?"],pickb:["Pick a game for us","Escolha um jogo pra gente"],
  planh:["Two days of Christmas","Dois dias de Natal"],eve:["Christmas Eve","Véspera"],xmas:["Matching PJs","Pijama combinando"],seeMenu:["See the menu","Ver o cardápio"],
@@ -657,8 +658,8 @@ function paintPts(id){const b=$("#pts",body);if(!b)return;
   if(!me){b.innerHTML=`<h3>${u("pt")}</h3><p>${u("pickme")}</p><div class="names">${PEOPLE.map(p=>`<button data-pm="${p}">${p}</button>`).join("")}</div>`;
     b.querySelectorAll("[data-pm]").forEach(x=>x.onclick=()=>{me=x.dataset.pm;mem.set("me",me);render();paintPts(id)});return}
   const w=has(me,id+":w"),p=has(me,id+":p");
-  b.innerHTML=`<h3>${u("pt")}</h3><p>${u("as")} <b>${me}</b></p><div class="row"><button class="btn ${p?"g":"off"}" data-k="p" aria-pressed="${p}">${u("played")} +${PLAY}</button>${WIN[id]?`<button class="btn ${w?"g":"off"}" data-k="w" aria-pressed="${w}">${u("won")} +${WIN[id]}</button>`:""}</div>${WIN[id]?`<p class="tip">${u("team")}</p>`:""}`;
-  b.querySelectorAll("[data-k]").forEach(x=>x.onclick=()=>{const k=x.dataset.k,on=!has(me,id+":"+k),o=k==="p"?"w":"p";if(on){if(has(me,id+":"+o))mark(me,id+":"+o,false);ding()}mark(me,id+":"+k,on);paintPts(id);if(tab==="home")render()})}
+  b.innerHTML=`<h3>${u("pt")}</h3><p>${u("as")} <b>${me}</b></p><div class="pbtn"><button class="btn ${w?"g":"y"}" data-k="w" aria-pressed="${w}">${w?"✓ ":""}${u("won")} +${WIN[id]} extra</button><button class="btn ${p?"g":"off"}" data-k="p" aria-pressed="${p}">${p?"✓ ":""}${u("played")} +${PLAY}</button></div><p class="tip">${u("extra")} ${u("team")}</p>`;
+  b.querySelectorAll("[data-k]").forEach(x=>x.onclick=()=>{const k=x.dataset.k,on=!has(me,id+":"+k);if(on){if(k==="w"&&!has(me,id+":p"))mark(me,id+":p",true);ding()}mark(me,id+":"+k,on);paintPts(id);if(tab==="home")render()})}
 function openTool(k){open(head(u({teams:"teams",score:"score",dice2:"dice",timer:"timer"}[k]))+`<div class="tool" id="tool"></div>`,()=>openTool(k));TOOL[k](k==="timer"?60:k==="dice2"?1:undefined)}
 const box=h=>{const b=$("#tool",body);b.hidden=false;b.innerHTML=h;return b};
 const dieHTML=n=>`<div class="die">${Array.from({length:9},(_,i)=>`<i class="${({1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]})[n].includes(i)?"on":""}"></i>`).join("")}</div>`;
@@ -705,7 +706,7 @@ const TOOL={
    b.querySelectorAll("[data-n]").forEach(x=>x.onclick=()=>{const l=shuffle(here()),n=+x.dataset.n||Math.max(1,Math.floor(l.length/2)),r=Array.from({length:n},()=>[]);l.forEach((p,i)=>r[i%n].push(p));paint(r.filter(t=>t.length));$(".teams",b).scrollIntoView({block:"nearest"})})};paint()},
  score(){
   const b=box("");onPoints=()=>{const r=ranking(),top=r[0].t||1,pl=(n,a,c)=>`${n} ${u(n===1?a:c)}`;
-   b.innerHTML=`<p>${online?u("sp"):u("wait")}</p><ol class="rank">${r.map(x=>{const it=items(x.p),m=it.filter(i=>i.length===2).length;return`<li class="${x.t&&x.n===1?"first":""}${x.p===me?" me":""}"><span class="n">${x.t?x.n:"–"}</span><div><b>${x.p}</b><small>${pl(m,"mission1","missions")}, ${pl(it.length-m,"game1","gamesn")}</small><i style="width:${x.t/top*100}%"></i></div><output>${x.t}</output></li>`}).join("")}</ol>`};
+   b.innerHTML=`<p>${online?u("sp"):u("wait")}</p><ol class="rank">${r.map(x=>{const it=items(x.p),m=it.filter(i=>i.length===2).length;return`<li class="${x.t&&x.n===1?"first":""}${x.p===me?" me":""}"><span class="n">${x.t?x.n:"–"}</span><div><b>${x.p}</b><small>${pl(m,"mission1","missions")}, ${pl(new Set(it.filter(i=>i.length>2).map(i=>i.split(":")[0])).size,"game1","gamesn")}</small><i style="width:${x.t/top*100}%"></i></div><output>${x.t}</output></li>`}).join("")}</ol>`};
   onPoints();sync()}
 };
 sheet.addEventListener("close",()=>{halt();onPoints=null;current=null;document.querySelectorAll(".gift.open").forEach(g=>g.classList.remove("open"))});
