@@ -173,6 +173,7 @@ dialog[open]{animation:up .25s ease-out}
 .tree text{font:700 12.5px Fig;text-anchor:middle;pointer-events:none}
 
 /* photos */
+.vid{grid-column:1/-1;text-decoration:none}
 .cnt{margin-top:6px;font-weight:600}
 .btn:disabled{opacity:.45;cursor:default}
 .gate{margin-top:16px;display:grid;gap:12px}.gate input{height:56px;border:3px solid var(--candy);border-radius:16px;padding:0 16px;font:600 1.15rem Fig;color:inherit;background:#fff;width:100%}
@@ -522,7 +523,7 @@ const PU={
  h:["Our Christmas photos","As fotos do nosso Natal"],gate:["This album is only for the family. Type the code from the group chat.","Este álbum é só da família. Digite o código que está no grupo."],
  code:["Family code","Código da família"],open:["Open the album","Abrir o álbum"],bad:["That code didn't work. Check it and try again.","Esse código não funcionou. Confira e tente de novo."],
  net:["Couldn't reach the album. Check your internet and try again.","Não deu pra abrir o álbum. Confira a internet e tente de novo."],
- add:["Add photos","Colocar fotos"],save:["Save photos","Salvar fotos"],n:["photos","fotos"],n1:["photo","foto"],load:["Opening the album…","Abrindo o álbum…"],
+ vid:["Watch and add videos","Ver e colocar vídeos"],add:["Add photos","Colocar fotos"],save:["Save photos","Salvar fotos"],n:["photos","fotos"],n1:["photo","foto"],load:["Opening the album…","Abrindo o álbum…"],
  tip:["Everyone can add and save. You can pick many at once, and your phone may take a minute to get them ready.","Todo mundo pode colocar e salvar. Dá pra escolher várias de uma vez, e o celular pode levar um minutinho pra preparar."],
  empty:["No photos yet. Add the first ones!","Ainda não tem fotos. Coloque as primeiras!"],
  selh:["Tap the photos you want to save.","Toque nas fotos que você quer salvar."],all:["All","Todas"],fresh:["New to me","Novas pra mim"],none:["None","Nenhuma"],cancel:["Cancel","Cancelar"],
@@ -537,15 +538,17 @@ const PU={
 const pu=k=>PU[k][L];
 const PH=(()=>{
   const FN="https://rarrslqckgkkpcvkxapy.supabase.co/functions/v1/natal-fotos",ST="https://rarrslqckgkkpcvkxapy.supabase.co/storage/v1";
-  let code=null,owner=null,list=null,admin=false,err="",sel=null,saved=new Set(),tag=null,after=null,cur=-1,curBlob=null;
+  let vid=null,code=null,owner=null,list=null,admin=false,err="",sel=null,saved=new Set(),tag=null,after=null,cur=-1,curBlob=null;
   let jobs=[],active=0,tot=0,res={ok:0,dup:0,bad:[]},lock=null;
   const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),android=/Android/.test(navigator.userAgent);
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
   async function call(b){
     const r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json",apikey:HK.apikey},body:JSON.stringify({...b,code,owner})});
     const j=await r.json();if(r.status===401){const e=new Error("code");e.code=1;throw e}if(!r.ok)throw new Error(j.error);return j}
+  // the video link is only given to someone with the family code
+  async function videos(){if(vid||!code)return;try{const r=await fetch(DB.replace("natal_points","rpc/natal_video_link"),{method:"POST",headers:HK,body:JSON.stringify({p_code:code})});const u=await r.json();if(r.ok&&/^https:\/\//.test(u||"")){vid=u;if(!sel)paint()}}catch{}}
   async function load(){
-    if(!code)return;
+    if(!code)return;videos();
     try{const j=await call({do:"list"});list=j.photos;admin=j.admin;err=""}
     catch(e){if(e.code){code=null;mem.set("album",null);list=null;err=pu("bad")}else if(!list)err=pu("net")}
     paint();if(after)after()}
@@ -558,7 +561,7 @@ const PH=(()=>{
     if(!code)return`<h1>${pu("h")}</h1>${gate(pu("gate"))}`;
     if(!list)return`<h1>${pu("h")}</h1><p class="note">${err||pu("load")}</p>${err?`<div class="row"><button class="btn" data-pa="reload">${pu("retry")}</button></div>`:""}`;
     const bar=sel?`<p class="note">${pu("selh")}</p><div class="chips pick"><button data-pa="all">${pu("all")}</button><button data-pa="fresh">${pu("fresh")}</button><button data-pa="none">${pu("none")}</button><button data-pa="cancel">${pu("cancel")}</button></div>`
-      :`<div class="tools"><button class="btn g" data-pa="add">${pu("add")}</button><button class="btn" data-pa="select" ${list.length?"":"disabled"}>${pu("save")}</button></div><p class="note">${list.length?pu("tip"):pu("empty")}</p>`;
+      :`<div class="tools"><button class="btn g" data-pa="add">${pu("add")}</button><button class="btn" data-pa="select" ${list.length?"":"disabled"}>${pu("save")}</button>${vid?`<a class="btn y vid" href="${vid.replace(/"/g,"")}" target="_blank" rel="noopener">${pu("vid")}</a>`:""}</div><p class="note">${list.length?pu("tip"):pu("empty")}</p>`;
     return`<h1>${pu("h")}</h1><p class="cnt">${list.length} ${pu(list.length===1?"n1":"n")}</p>${bar}<div class="grid${sel?" sel":""}">${list.map((p,i)=>`<button data-ph="${i}" aria-label="${pu("n1")} ${i+1}"${sel?` aria-pressed="${sel.has(p.id)}"`:""}><img src="${p.t}" loading="lazy" decoding="async" alt=""></button>`).join("")}</div>${sel?`<div class="savebar"><button class="btn w" data-pa="save" ${sel.size?"":"disabled"}>${pu("save")} (${sel.size})</button></div>`:""}`}
   function paint(){if(tab==="fotos")$("#view").innerHTML=view()}
   function resel(){document.querySelectorAll(".grid [data-ph]").forEach(b=>b.setAttribute("aria-pressed",sel.has(list[b.dataset.ph].id)));const b=$("[data-pa=save]");b.disabled=!sel.size;b.textContent=`${pu("save")} (${sel.size})`}
