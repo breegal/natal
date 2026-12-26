@@ -527,7 +527,7 @@ const PU={
  empty:["No photos yet. Add the first ones!","Ainda não tem fotos. Coloque as primeiras!"],
  selh:["Tap the photos you want to save.","Toque nas fotos que você quer salvar."],all:["All","Todas"],fresh:["New to me","Novas pra mim"],none:["None","Nenhuma"],cancel:["Cancel","Cancelar"],
  up:["Uploading","Enviando"],of:["of","de"],keep:["Keep this page open until it finishes.","Deixe esta página aberta até terminar."],
- okd:["added","colocadas"],dup:["already there","já estavam aqui"],fail:["didn't upload","não foram"],retry:["Try again","Tentar de novo"],ok:["OK","OK"],
+ okd:["added","colocadas"],dup:["already there","já estavam aqui"],fail:["didn't upload","não foram"],kind:["Type","Tipo"],retry:["Try again","Tentar de novo"],ok:["OK","OK"],
  prep:["Getting photos ready","Preparando fotos"],these:["Save these","Salvar estas"],ios:["Then tap “Save Images” in the menu that opens.","Depois toque em “Salvar Imagens” no menu que abrir."],saved:["Saved! Look in your photos or downloads.","Salvas! Olhe nas suas fotos ou downloads."],serr:["Some photos couldn't be downloaded. Try again.","Algumas fotos não baixaram. Tente de novo."],
  one:["Save","Salvar"],del:["Delete","Apagar"],del2:["Delete for everyone?","Apagar pra todo mundo?"],prev:["Previous","Anterior"],next:["Next","Próxima"],close:["Close","Fechar"],by:["From","De"],
  res:["Results","Resultado"],resp:["Tap a place to choose who was on that team. Everyone on it gets the points.","Toque em “Escolher time” e marque quem estava nele. Todo mundo do time ganha os pontos."],
@@ -576,10 +576,22 @@ const PH=(()=>{
       if(m>=0xC0&&m<=0xCF&&m!==0xC4&&m!==0xC8&&m!==0xCC){o.h=v.getUint16(i+5);o.w=v.getUint16(i+7);return o}
       if(m===0xDA)return o;i+=2+n}return o}
   const safe=b=>{try{return head(b)}catch{return{r:1,w:0,h:0}}};
-  onmessage=async e=>{const{file,known}=e.data;let bm;
-    try{let buf=await file.arrayBuffer();const fp=hex(await crypto.subtle.digest("SHA-256",buf)),o=safe(buf);buf=null;
+  // RAW files hold a finished JPEG inside. Find the biggest one, and the rotation from the first TIFF header.
+  function inner(buf){const a=new Uint8Array(buf),v=new DataView(buf);let best=null;
+    for(let i=0;i<a.length-12;i++){i=a.indexOf(0xFF,i);if(i<0||i>=a.length-12)break;if(a[i+1]!==0xD8||a[i+2]!==0xFF||a[i+3]<0xC0)continue;
+      let p=i+2;for(let k=0;k<60&&p+9<a.length;k++){if(a[p]!==0xFF)break;const m=a[p+1];if(m===0xFF){p++;continue}if(m<0xC0)break;const n=v.getUint16(p+2);
+        if(m===0xC0||m===0xC1||m===0xC2){const h=v.getUint16(p+5),w=v.getUint16(p+7),c=a[p+9];if((c===1||c===3)&&a[p+4]===8&&(!best||w*h>best.px))best={at:i,px:w*h,w,h};break}
+        if(m===0xC3||m===0xD9||m===0xDA||n<2)break;p+=2+n}}
+    if(!best||best.px<200000)return null;let r=1;
+    for(let t=0;t<Math.min(a.length-8,65536);t++){const le=a[t]===0x49&&a[t+1]===0x49&&a[t+2]===0x2A&&a[t+3]===0,be=a[t]===0x4D&&a[t+1]===0x4D&&a[t+2]===0&&a[t+3]===0x2A,odd=t===0&&a[0]===0x49&&a[1]===0x49&&(a[2]===0x55||a[2]===0x52);
+      if(!le&&!be&&!odd)continue;const L=!be,d=t+v.getUint32(t+4,L);if(d+2>a.length)continue;const c=v.getUint16(d,L);if(c>200)continue;let hit=0;for(let k=0;k<c&&d+14+k*12<a.length;k++){const e=d+2+k*12;if(v.getUint16(e,L)===0x0112){r=v.getUint16(e+8,L);hit=1;break}}if(hit)break}
+    return{blob:new Blob([a.subarray(best.at)],{type:"image/jpeg"}),r,w:best.w,h:best.h}}
+  onmessage=async e=>{const{file,known}=e.data;let bm,hx="";
+    try{let buf=await file.arrayBuffer();const fp=hex(await crypto.subtle.digest("SHA-256",buf)),a0=new Uint8Array(buf,0,Math.min(24,buf.byteLength)),jpg=a0[0]===0xFF&&a0[1]===0xD8;let o=safe(buf);hx=hex(a0);
       if(known.includes(fp))return postMessage({fp,dup:1});
-      bm=await createImageBitmap(file,{imageOrientation:"from-image"});
+      try{bm=await createImageBitmap(file,{imageOrientation:"from-image"});if(!jpg&&bm.width*bm.height<200000)throw new Error("tiny")}
+      catch(x){const m=inner(buf);if(!m)throw x;o=safe(await m.blob.slice(0,131072).arrayBuffer());if(o.r===1)o={r:m.r,w:m.w,h:m.h};bm=await createImageBitmap(m.blob,{imageOrientation:"from-image"})}
+      buf=null;
       const turn=o.w&&o.w!==o.h&&(o.r===6||o.r===8)&&bm.width===o.w&&bm.height===o.h?(o.r===6?90:-90):0; // browser ignored the rotation
       const W=turn?bm.height:bm.width,H=turn?bm.width:bm.height;
       const make=async(max,q,src)=>{const k=Math.min(1,max/Math.max(W,H)),c=new OffscreenCanvas(Math.max(1,Math.round(W*k)),Math.max(1,Math.round(H*k))),x=c.getContext("2d");x.imageSmoothingQuality="high";x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);
@@ -587,13 +599,13 @@ const PH=(()=>{
         const b=await c.convertToBlob({type:"image/jpeg",quality:q});c.width=c.height=1;return b};
       const full=await make(2048,.85),thumb=await make(420,.72);bm.close();
       if(!full.size||!thumb.size)throw new Error("empty");postMessage({fp,full,thumb});
-    }catch(x){try{bm&&bm.close()}catch{}postMessage({err:String(x)})}}`;
+    }catch(x){try{bm&&bm.close()}catch{}postMessage({err:String(x).slice(0,180),hx})}}`;
   let wk=null,used=0,line=Promise.resolve(),canWork=typeof OffscreenCanvas!=="undefined"&&typeof Worker!=="undefined"&&typeof createImageBitmap!=="undefined";
   const drop=()=>{if(wk)wk.terminate();wk=null;used=0};
   function inWorker(f,known){return new Promise((ok,no)=>{
     if(!wk){const u=URL.createObjectURL(new Blob([WCODE],{type:"text/javascript"}));wk=new Worker(u);setTimeout(()=>URL.revokeObjectURL(u),5000)}
     const w=wk,t=setTimeout(()=>{drop();no(new Error("slow"))},45000);
-    w.onmessage=e=>{clearTimeout(t);if(++used>=6||e.data.err)drop();e.data.err?no(new Error(e.data.err)):ok(e.data)};
+    w.onmessage=e=>{clearTimeout(t);if(++used>=6||e.data.err)drop();e.data.err?no(Object.assign(new Error(e.data.err),{hx:e.data.hx,final:1})):ok(e.data)};
     w.onerror=()=>{clearTimeout(t);drop();no(new Error("worker"))};w.postMessage({file:f,known})})}
   // older phones: same work on the page, with one canvas that is reused
   let cv=null;
@@ -603,24 +615,26 @@ const PH=(()=>{
     try{img.src=url;await img.decode();const mk=async(max,q)=>{const k=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));cv.width=Math.round(img.naturalWidth*k);cv.height=Math.round(img.naturalHeight*k);const x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);const b=await new Promise(r=>cv.toBlob(r,"image/jpeg",q));if(!b)throw new Error("canvas");return b};
       return{fp,full:await mk(2048,.85),thumb:await mk(420,.72)}
     }finally{URL.revokeObjectURL(url);img.removeAttribute("src");cv.width=cv.height=1}}
-  function prepare(j){const p=line.then(()=>{const known=j.tag||!list?[]:list.map(x=>x.fp);return canWork&&(j.n||0)<3?inWorker(j.f,known):onPage(j.f,known)});line=p.catch(()=>{});return p}
+  function prepare(j){const p=line.then(()=>{const known=j.tag||!list?[]:list.map(x=>x.fp);return canWork?inWorker(j.f,known).catch(e=>e.final&&j.f.size<4e7?onPage(j.f,known).catch(()=>{throw e}):Promise.reject(e)):onPage(j.f,known)});line=p.catch(()=>{});return p}
   async function send(j){
     const r=await prepare(j);if(r.dup)return"dup";
     const s=await call({do:"start",fp:r.fp,tag:j.tag});if(s.dup)return"dup";
     const put=async(u,b)=>{const r=await fetch(u.startsWith("http")?u:ST+u,{method:"PUT",headers:{"Content-Type":"image/jpeg"},body:b});if(!r.ok)throw new Error("put")};
     await Promise.all([put(s.full,r.full),put(s.thumb,r.thumb)]);
     const d=await call({do:"done",id:s.id,fp:r.fp,tag:j.tag,who:me,taken:new Date(j.f.lastModified||Date.now()).toISOString(),bytes:r.full.size+r.thumb.size});return d.dup?"dup":"ok"}
+  const ext=f=>(/\.([a-z0-9]{1,8})$/i.exec(f.name||"")||["","?"])[1].toUpperCase();
+  let told=0;function why(f,e){if(told++<25)fetch(DB.replace("natal_points","natal_upload_errors"),{method:"POST",headers:{...HK,Prefer:"return=minimal"},body:JSON.stringify({ext:ext(f),type:(f.type||"").slice(0,60),size:f.size,head:e.hx||"",err:String(e.message||e).slice(0,190),ua:navigator.userAgent.slice(0,190)})}).catch(()=>{})}
   async function worker(){active++;
     while(jobs.length){const j=jobs.shift();
       try{res[await send(j)]++}
-      catch(e){j.n=(j.n||0)+1;if(e.code||j.n>5)res.bad.push(j);else{await wait(1200*j.n);jobs.push(j)}}
+      catch(e){j.n=(j.n||0)+1;if(e.final||e.code||j.n>5){res.bad.push(j);why(j.f,e)}else{await wait(1200*j.n);jobs.push(j)}}
       bar()}
     if(--active===0)finish()}
   function bar(){const d=res.ok+res.dup+res.bad.length,b=$("#up");b.hidden=false;b.innerHTML=`<p><b>${pu("up")} ${Math.min(d+1,tot)} ${pu("of")} ${tot}</b> ${pu("keep")}</p><i><s style="width:${d/tot*100}%"></s></i>`}
   async function finish(){
     drop();if(lock){lock.release().catch(()=>{});lock=null}
     const r=res,p=[];if(r.ok)p.push(`${r.ok} ${pu("okd")}`);if(r.dup)p.push(`${r.dup} ${pu("dup")}`);if(r.bad.length)p.push(`${r.bad.length} ${pu("fail")}`);
-    const b=$("#up");b.innerHTML=`<p><b>${p.join(", ")}.</b></p><div class="row">${r.bad.length?`<button class="btn y" data-pa="retry">${pu("retry")}</button>`:""}<button class="btn y" data-pa="hide">${pu("ok")}</button></div>`;
+    const b=$("#up"),kinds={};r.bad.forEach(j=>{const k=ext(j.f);kinds[k]=(kinds[k]||0)+1});b.innerHTML=`<p><b>${p.join(", ")}.</b>${r.bad.length?` ${pu("kind")}: ${Object.entries(kinds).map(([k,n])=>`${n} ${k}`).join(", ")}.`:""}</p><div class="row">${r.bad.length?`<button class="btn y" data-pa="retry">${pu("retry")}</button>`:""}<button class="btn y" data-pa="hide">${pu("ok")}</button></div>`;
     tot=0;await load();if(!r.bad.length)setTimeout(()=>{if(!active)b.hidden=true},6000)}
   function queue(js){if(!tot)res={ok:0,dup:0,bad:[]};tot+=js.length;jobs.push(...js);bar();
     if(!lock&&navigator.wakeLock)navigator.wakeLock.request("screen").then(l=>{lock=l}).catch(()=>{});
@@ -673,7 +687,7 @@ const PH=(()=>{
   function init(){
     owner=mem.get("owner",null);if(!owner){owner=hex(crypto.getRandomValues(new Uint8Array(16)));mem.set("owner",owner)}
     code=mem.get("album",null);saved=new Set(mem.get("saved",[]));
-    document.body.insertAdjacentHTML("beforeend",`<input type="file" id="pick" accept="image/*" multiple hidden><div id="up" role="status" hidden></div><dialog id="pv"></dialog>`);
+    document.body.insertAdjacentHTML("beforeend",`<input type="file" id="pick" accept="image/*,.cr2,.cr3,.nef,.arw,.dng,.raf,.orf,.rw2" multiple hidden><div id="up" role="status" hidden></div><dialog id="pv"></dialog>`);
     $("#pick").onchange=e=>{const t=tag,fs=[...e.target.files];if(fs.length)queue(fs.map(f=>({f,tag:t})))};
     document.addEventListener("submit",e=>{const f=e.target.closest("[data-gate]");if(!f)return;e.preventDefault();const v=f.c.value;f.c.blur();setCode(v)});
     document.addEventListener("click",e=>{let x;
